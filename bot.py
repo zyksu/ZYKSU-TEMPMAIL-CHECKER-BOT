@@ -456,8 +456,8 @@ def main_menu():
          {"text": "🚀 𝐁𝐔𝐋𝐊 𝐂𝐇𝐄𝐂𝐊", "callback_data": "bulk"}],
         [{"text": "🎁 𝐑𝐄𝐅𝐄𝐑𝐑𝐀𝐋𝐒", "callback_data": "referral"},
          {"text": "📊 𝐌𝐘 𝐒𝐓𝐀𝐓𝐒", "callback_data": "stats"}],
-        [{"text": "📩 𝐓𝐄𝐗𝐓 𝐀𝐃𝐌𝐈𝐍", "callback_data": "text_admin"}],
-        [{"text": "📖 𝐇𝐎𝐖 𝐓𝐎 𝐔𝐒𝐄", "callback_data": "howto"}],
+        [{"text": "📩 𝐓𝐄𝐗𝐓 𝐀𝐃𝐌𝐈𝐍", "callback_data": "text_admin"},
+         {"text": "📖 𝐇𝐎𝐖 𝐓𝐎 𝐔𝐒𝐄", "callback_data": "howto"}],
         [{"text": "📢 𝐂𝐇𝐀𝐍𝐍𝐄𝐋", "url": "https://t.me/zyksufirst"},
          {"text": "👤 𝐃𝐄𝐕", "url": "https://t.me/zyksu"}]
     ]}
@@ -486,11 +486,6 @@ def forward_bulk_control():
     ]}
 
 def welcome_text(msg):
-    user = msg.get("from", {})
-    uid = user.get("id", "N/A")
-    username = f"@{user.get('username')}" if user.get("username") else "N/A"
-    first_name = user.get("first_name", "")
-    tokens = get_tokens(uid)
     return (
         f"╔════════ 〔 ✦ 〕 ════════╗\n"
         f"      *𝐙𝐘𝐊𝐒𝐔 𝐂𝐇𝐄𝐂𝐊𝐄𝐑 𝐁𝐎𝐓*\n"
@@ -498,11 +493,7 @@ def welcome_text(msg):
         f"━━━━━━━━━━━━━━━━━━━━━━━\n"
         f" 𝗛𝗜𝟮 & 𝗧𝗘𝗟𝗘𝗚𝗥𝗔𝗠𝗔𝗜𝗟 𝗖𝗛𝗘𝗖𝗞𝗘𝗥\n"
         f"━━━━━━━━━━━━━━━━━━━━━━━\n\n"
-        f"👤 *𝐍𝐀𝐌𝐄:* {first_name}\n"
-        f"🆔 *𝐔𝐈𝐃:* `{uid}`\n"
-        f"📛 *𝐔𝐒𝐄𝐑:* {username}\n"
-        f"💰 *𝐓𝐎𝐊𝐄𝐍𝐒:* `{tokens}`\n"
-        f"━━━━━━━━━━━━━━━━━━━━━━━\n"
+        f"_Welcome, choose an option below._"
     )
 
 # ============================================================
