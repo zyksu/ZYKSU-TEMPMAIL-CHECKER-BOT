@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: zyksu-checker
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_BOT_TOKEN
+        sync: false
+      - key: ADMIN_CHAT_ID
+        sync: false
+      - key: GH_GIST_ID
+        sync: false
+      - key: GH_TOKEN
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.11.9
